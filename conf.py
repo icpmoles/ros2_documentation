@@ -80,7 +80,7 @@ pygments_style = 'sphinx'
 extensions = [
     'sphinx.ext.graphviz',
     'sphinx.ext.ifconfig',
-    'sphinx.ext.intersphinx',
+#    'sphinx.ext.intersphinx',
     'sphinx_copybutton',
     'sphinx_multiversion',
     'sphinx_tabs.tabs',
@@ -182,7 +182,7 @@ html_css_files = ['custom.css']
 # Output file base name for HTML help builder.
 htmlhelp_basename = 'ros2_docsdoc'
 
-html_baseurl = 'https://docs.ros.org/en'
+html_baseurl = 'https://pages.icpmol.es/ros2_documentation'
 
 # The sitemap_url_scheme is used by the sitemap generator to figure out how
 # to generate links.  Essentially, the sitemap generator uses the following:
