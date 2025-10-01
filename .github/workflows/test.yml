@@ -60,6 +60,7 @@ jobs:
   build:
     needs: [test, lint]
     runs-on: ubuntu-22.04
+    
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -88,28 +89,11 @@ jobs:
           compression-level: 9 # maximum compression, default 6
           if-no-files-found: error # 'warn' or 'ignore' are also available, defaults to `warn`
 
-      - name: Find HTML artifacts link comment
-        uses: peter-evans/find-comment@3eae4d37986fb5a8592848f6a574fdf654e61f9e
-        id: find-comment
-        # Skip if PR from fork
-        if: github.repository == github.event.pull_request.head.repo.full_name
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         with:
-          issue-number: ${{ github.event.pull_request.number }}
-          comment-author: 'github-actions[bot]'
-          body-includes: "HTML artifacts:"
-
-      - name: Create or update HTML artifacts link comment
-        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043
-        # Skip if PR from fork
-        if: github.repository == github.event.pull_request.head.repo.full_name
-        with:
-          comment-id: ${{ steps.find-comment.outputs.comment-id }}
-          issue-number: ${{ github.event.pull_request.number }}
-          body: |
-            HTML artifacts: ${{ steps.artifact-upload-step.outputs.artifact-url }}.
-
-            To view the resulting site:
-            1. Click on the above link to download the artifacts archive
-            2. Extract it
-            3. Open `html-artifacts-${{ github.event.pull_request.number }}/index.html` in your favorite browser
-          edit-mode: replace
+          publish_branch: gh-pages
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: build/html
+          force_orphan: true

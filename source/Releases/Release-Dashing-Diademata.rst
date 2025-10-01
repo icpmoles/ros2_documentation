@@ -803,7 +803,3 @@ A few milestones leading up to the release:
 
     Mon. May 20th (release candidate)
         Updated releases of core packages available.
-
-    Wed. May 29th
-        Freeze rosdistro.
-        No PRs for Dashing on the `rosdistro` repo will be merged (reopens after the release announcement).
