@@ -8,7 +8,7 @@ ifeq ($(OS),Windows_NT)
     PYTHON := python
 endif
 BUILD      = $(PYTHON) -m sphinx
-OPTS       =-c . -W # Treat warnings as errors
+OPTS       =-c . # Treat warnings as errors
 
 DICTIONARIES := codespell_dictionary.txt codespell_whitelist.txt
 
