@@ -85,13 +85,13 @@ jobs:
         with:
           name: html-artifacts-${{ github.event.pull_request.number }}
           path: build/html
-          retention-days: 30 # default 90
+          retention-days: 1 # default 90
           compression-level: 9 # maximum compression, default 6
           if-no-files-found: error # 'warn' or 'ignore' are also available, defaults to `warn`
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        if: ${{ github.event_name == 'push' }}
         with:
           publish_branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
