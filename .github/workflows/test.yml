@@ -70,7 +70,7 @@ jobs:
           python-version: '3.10'
 
       - name: Setup Graphviz
-        uses: ts-graphviz/setup-graphviz@v2
+        uses: ts-graphviz/setup-graphviz@b1de5da23ed0a6d14e0aeee8ed52fdd87af2363c
 
       - name: Install dependencies with pip
         run: pip install --no-warn-script-location --user -r requirements.txt -c constraints.txt
@@ -89,7 +89,7 @@ jobs:
           if-no-files-found: error # 'warn' or 'ignore' are also available, defaults to `warn`
 
       - name: Find HTML artifacts link comment
-        uses: peter-evans/find-comment@v3
+        uses: peter-evans/find-comment@3eae4d37986fb5a8592848f6a574fdf654e61f9e
         id: find-comment
         # Skip if PR from fork
         if: github.repository == github.event.pull_request.head.repo.full_name
@@ -99,7 +99,7 @@ jobs:
           body-includes: "HTML artifacts:"
 
       - name: Create or update HTML artifacts link comment
-        uses: peter-evans/create-or-update-comment@v4
+        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043
         # Skip if PR from fork
         if: github.repository == github.event.pull_request.head.repo.full_name
         with:
